@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="ECHO-LAB - Système intelligent de recommandation de bruitages avec des objets du quotidien. Analysez une scène animée et découvrez comment recréer ses sons." />
+  <title>ECHO-LAB | L'Art du Bruitage Intelligent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'></text></svg>" />
+</head>
+
+<body>
+  <!-- Particle canvas background -->
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 40 40" fill="none">
+            <circle cx="20" cy="20" r="18" stroke="url(#grad1)" stroke-width="2" opacity="0.5" />
+            <circle cx="20" cy="20" r="12" stroke="url(#grad1)" stroke-width="2" opacity="0.7" />
+            <circle cx="20" cy="20" r="6" fill="url(#grad1)" />
+            <defs>
+              <linearGradient id="grad1" x1="0" y1="0" x2="40" y2="40">
+                <stop stop-color="#00f0ff" />
+                <stop offset="1" stop-color="#8b5cf6" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <span class="logo-text">ECHO<span class="logo-accent">-LAB</span></span>
+      </div>
+      <nav class="nav-pills">
+        <button class="nav-pill active" data-section="analyzer">Analyseur</button>
+        <button class="nav-pill" data-section="database">Base Foley</button>
+        <button class="nav-pill" data-section="about">À propos</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-content">
+        <div class="hero-badge">IA-Night Challenge</div>
+        <h1 class="hero-title">
+          <span class="hero-line">L'Art du</span>
+          <span class="hero-line gradient-text">Bruitage Intelligent</span>
+        </h1>
+        <p class="hero-subtitle">Décrivez une scène de dessin animé, notre IA recommande les objets du quotidien
+          parfaits pour recréer chaque son.</p>
+        <div class="waveform-container">
+          <canvas id="waveform-canvas"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- Analyzer Section -->
+    <section id="analyzer" class="section active-section">
+      <div class="analyzer-grid">
+        <!-- Input Panel -->
+        <div class="panel input-panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Description de la scène</h2>
+            <p class="panel-desc">Décrivez la scène animée muette à sonoriser</p>
+          </div>
+
+          <div class="input-group">
+            <textarea id="scene-input"
+              placeholder="Ex: Un personnage marchant sur de la glace qui se fissure, avec le vent qui souffle et une cloche d'église au loin..."
+              rows="5"></textarea>
+            <div class="char-count"><span id="char-count">0</span> caractères</div>
+          </div>
+
+          <div class="demo-scenes">
+            <p class="demo-label"> Scènes de démo :</p>
+            <div class="demo-buttons">
+              <button class="demo-btn"
+                data-scene="Un personnage marche sur de la glace qui se fissure sous ses pas. Des cristaux de glace craquent et se brisent.">Glace
+                qui craque</button>
+              <button class="demo-btn"
+                data-scene="Une vieille porte en bois grince lentement en s'ouvrant dans un château hanté. Le vent siffle à travers les couloirs sombres.">Porte
+                qui grince</button>
+              <button class="demo-btn"
+                data-scene="Un orage éclate avec des éclairs puissants et le tonnerre gronde. La pluie tombe violemment sur un toit en tôle.">Orage
+                violent</button>
+              <button class="demo-btn"
+                data-scene="Un personnage cuisine en faisant sauter des légumes dans une poêle chaude. L'huile grésille et les aliments crépitent.">Cuisine
+                qui grésille</button>
+              <button class="demo-btn"
+                data-scene="Un chevalier en armure marche dans un couloir de pierre. Son épée frotte contre le mur et ses pas résonnent.">Chevalier
+                en armure</button>
+              <button class="demo-btn"
+                data-scene="Un feu de cheminée crépite doucement. À l'extérieur, la neige tombe et le vent souffle légèrement contre les vitres.">Feu
+                de cheminée</button>
+            </div>
+          </div>
+
+          <button id="analyze-btn" class="primary-btn" disabled>
+            <span class="btn-icon"></span>
+            <span class="btn-text">Analyser la scène</span>
+            <div class="btn-glow"></div>
+          </button>
+        </div>
+
+        <!-- Results Panel -->
+        <div class="panel results-panel" id="results-panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Recommandations Foley</h2>
+            <p class="panel-desc" id="results-desc">Les résultats apparaîtront ici</p>
+          </div>
+
+          <!-- Analysis Summary -->
+          <div id="analysis-summary" class="analysis-summary hidden">
+            <h3> Analyse de la scène</h3>
+            <div class="tags-container" id="detected-concepts"></div>
+            <div class="sound-layers" id="sound-layers"></div>
+          </div>
+
+          <!-- Recommendation Cards -->
+          <div id="recommendations" class="recommendations"></div>
+
+          <!-- Recipe Section -->
+          <div id="recipe-section" class="recipe-section hidden">
+            <h3 class="recipe-title"> Recette Foley complète</h3>
+            <div id="recipe-content" class="recipe-content"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Database Section -->
+    <section id="database" class="section">
+      <div class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Base de données Foley</h2>
+          <p class="panel-desc">Explorez notre collection de techniques de bruitage</p>
+        </div>
+        <div class="db-controls">
+          <input type="text" id="db-search" class="db-search" placeholder="Rechercher un son, objet ou action..." />
+          <div class="db-filters" id="db-filters"></div>
+        </div>
+        <div id="db-grid" class="db-grid"></div>
+        <div id="db-stats" class="db-stats"></div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+      <div class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Comment ça marche ?</h2>
+        </div>
+        <div class="about-grid">
+          <div class="about-card">
+            <div class="about-icon"></div>
+            <h3>1. Décrivez une scène</h3>
+            <p>Entrez la description textuelle d'une scène animée muette. Notre système comprend le français et
+              l'anglais.</p>
+          </div>
+          <div class="about-card">
+            <div class="about-icon"></div>
+            <h3>2. Analyse sémantique</h3>
+            <p>L'algorithme extrait les concepts sonores de votre description grâce à l'analyse NLP : tokenisation,
+              extraction de mots-clés et mapping sémantique.</p>
+          </div>
+          <div class="about-card">
+            <div class="about-icon"></div>
+            <h3>3. TF-IDF + Cosine Similarity</h3>
+            <p>Chaque concept sonore est vectorisé et comparé à notre base de données Foley via TF-IDF et similarité
+              cosinus pour un matching précis.</p>
+          </div>
+          <div class="about-card">
+            <div class="about-icon"></div>
+            <h3>4. Recommandations</h3>
+            <p>Le système recommande les objets du quotidien optimaux, avec des scores de confiance, instructions
+              détaillées et alternatives.</p>
+          </div>
+          <div class="about-card">
+            <div class="about-icon"></div>
+            <h3>5. Recette Foley</h3>
+            <p>Une recette complète est générée : liste d'objets, étapes de réalisation, et conseils pour un rendu
+              professionnel.</p>
+          </div>
+          <div class="about-card">
+            <div class="about-icon"></div>
+            <h3>6. Généralisation</h3>
+            <p>L'algorithme généralise à de nouvelles scènes inédites en exploitant les corrélations apprises entre
+              signatures acoustiques et concepts visuels.</p>
+          </div>
+        </div>
+
+        <div class="tech-stack">
+          <h3>Stack technique</h3>
+          <div class="tech-tags">
+            <span class="tech-tag">Vanilla JavaScript</span>
+            <span class="tech-tag">TF-IDF Vectorization</span>
+            <span class="tech-tag">Cosine Similarity</span>
+            <span class="tech-tag">NLP Tokenization</span>
+            <span class="tech-tag">Semantic Mapping</span>
+            <span class="tech-tag">Vite</span>
+            <span class="tech-tag">Canvas API</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>ECHO-LAB — IA-Night Challenge 2026 | Système de recommandation Foley par IA</p>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
