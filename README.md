@@ -1,8 +1,8 @@
-# 🎬 ECHO-LAB — Système de Recommandation Foley Intelligent
+#  ECHO-LAB — Système de Recommandation Foley Intelligent
 
 > **ECHO-LAB** — Un système d'IA qui analyse des scènes animées textuelles et recommande des objets du quotidien pour recréer leurs bruitages professionnels.
 
-## 📋 Vue d'ensemble
+##  Vue d'ensemble
 
 **ECHO-LAB** est une application web innovante qui combine l'**analyse NLP** (Traitement du Langage Naturel) et la **vectorisation TF-IDF** pour transformer des descriptions de scènes animées en recommandations Foley pratiques et réalistes.
 
@@ -13,7 +13,7 @@
 
 ---
 
-## ✨ Fonctionnalités principales
+##  Fonctionnalités principales
 
 ### 1. **Analyseur de Scène** 
 - Interface textarea intuitive pour décrire des scènes animées
@@ -30,12 +30,12 @@
 ### 3. **Base de Données Foley**
 - **48 techniques Foley** précurisées
 - Chaque technique comprend :
-  - 🎯 Nom du son
-  - 🪄 Objet quotidien nécessaire
-  - 📝 Instructions détaillées
-  - 🏷️ Mots-clés sémantiques
-  - ⭐ Score de difficulté (1-3)
-  - 🎬 Score de réalisme (1-10)
+  -  Nom du son
+  -  Objet quotidien nécessaire
+  -  Instructions détaillées
+  -  Mots-clés sémantiques
+  -  Score de difficulté (1-3)
+  -  Score de réalisme (1-10)
 - Filtrage dynamique par catégorie
 
 ### 4. **Recette Foley Complète**
@@ -51,7 +51,7 @@
 
 ---
 
-## 📸 Captures d'Écran
+##  Captures d'Écran
 
 ### Vue Principale
 ![Screenshot 1](./1.png)
@@ -61,7 +61,7 @@
 
 ---
 
-## 🧠 Architecture Technique
+##  Architecture Technique
 
 ### Stack Technologique
 ```
@@ -89,10 +89,10 @@ CHALLENGE/
 │   ├── style2.css                 # Styles secondaires
 │   ├── style3.css                 # Styles finaux/optimisés
 │   ├── engine/
-│   │   ├── analyzer.js            # 🔍 NLP & Scene Analysis
-│   │   └── recommender.js         # 🎯 TF-IDF & Matching
+│   │   ├── analyzer.js            #  NLP & Scene Analysis
+│   │   └── recommender.js         #  TF-IDF & Matching
 │   └── data/
-│       └── foley-database.js      # 📊 Base de données Foley
+│       └── foley-database.js      #  Base de données Foley
 ├── public/
 │   └── vite.svg
 ├── index.html                      # UI principal
@@ -102,7 +102,7 @@ CHALLENGE/
 
 ---
 
-## 🔬 Algorithmes Expliqués
+##  Algorithmes Expliqués
 
 ### 1. **Tokenization & Normalization** (`analyzer.js`)
 
@@ -193,33 +193,33 @@ Les techniques Foley sont classées par score de similarité descendant.
 
 ---
 
-## 📊 Base de Données Foley
+##  Base de Données Foley
 
 La base contient **48 techniques Foley** réparties en **15 catégories** :
 
 | Catégorie | Techniques | Exemple |
 |-----------|-----------|---------|
-| 🧊 Glace & Gel | 4 | Verre en cristal → son de fissure |
-| 🚪 Portes & Bois | 3 | Bouchon de liège → porte qui grince |
-| 💧 Eau | 5 | Pipette → gouttes d'eau |
-| 🔥 Feu | 3 | Cellophane + chips → crépitement |
-| 💨 Vent & Météo | 4 | Plaque de tôle → tonnerre |
-| 👣 Pas | 3 | Sel/Gravier → marche sur sentier |
-| ⚔️ Métal & Impact | 4 | Couteaux → épée/combat |
-| 🍳 Cuisine | 4 | Papier alu + eau → friture |
-| 🐦 Nature & Animaux | 4 | Peigne → insectes |
-| ⚙️ Mécanique | 3 | Sèche-cheveux → moteur |
-| 🥂 Verre | 2 | Verres cristal → tintement |
-| 👕 Textile | 3 | Vieux drap → tissu déchiré |
-| 🏰 Ambiance | 3 | Carrelage → écho dans couloir |
-| ✨ Magie & Fantaisie | 2 | Baguette → whoosh magique |
+|  Glace & Gel | 4 | Verre en cristal → son de fissure |
+|  Portes & Bois | 3 | Bouchon de liège → porte qui grince |
+|  Eau | 5 | Pipette → gouttes d'eau |
+|  Feu | 3 | Cellophane + chips → crépitement |
+|  Vent & Météo | 4 | Plaque de tôle → tonnerre |
+|  Pas | 3 | Sel/Gravier → marche sur sentier |
+|  Métal & Impact | 4 | Couteaux → épée/combat |
+|  Cuisine | 4 | Papier alu + eau → friture |
+|  Nature & Animaux | 4 | Peigne → insectes |
+|  Mécanique | 3 | Sèche-cheveux → moteur |
+|  Verre | 2 | Verres cristal → tintement |
+|  Textile | 3 | Vieux drap → tissu déchiré |
+|  Ambiance | 3 | Carrelage → écho dans couloir |
+|  Magie & Fantaisie | 2 | Baguette → whoosh magique |
 
 ### Structure d'une Technique
 ```javascript
 {
     id: 1,
     soundName: "Glace qui craque",
-    emoji: "🧊",
+    emoji: "",
     category: "glace",
     objectName: "Verre en cristal",
     action: "Tapoter très légèrement le bord...",
@@ -231,7 +231,7 @@ La base contient **48 techniques Foley** réparties en **15 catégories** :
 
 ---
 
-## 🚀 Flux d'Utilisation
+##  Flux d'Utilisation
 
 ```
 ┌─────────────────────────────────────────┐
@@ -277,7 +277,7 @@ La base contient **48 techniques Foley** réparties en **15 catégories** :
 │ 5. COSINE SIMILARITY MATCHING           │
 │    - Comparaison avec 48 techniques     │
 │    - Scores: [0.89, 0.76, 0.64, ...]   │
-│    - Top recommendations: 1️⃣2️⃣3️⃣      │
+│    - Top recommendations: 123      │
 └─────────────────┬───────────────────────┘
                   │
                   ▼
@@ -292,7 +292,7 @@ La base contient **48 techniques Foley** réparties en **15 catégories** :
 
 ---
 
-## 💻 Comment Utiliser
+##  Comment Utiliser
 
 ### Installation & Développement
 ```bash
@@ -334,35 +334,35 @@ npm run preview
 
 ---
 
-## 🎯 Cas d'Usage Démo
+##  Cas d'Usage Démo
 
 ### Exemple 1 : Scène Glacée
 **Entrée** : "Un personnage marche sur de la glace qui se fissure sous ses pas. Des cristaux de glace craquent et se brisent."
 
 **Résultats** :
-1. 🧊 Glace qui craque (Verre en cristal) — 0.89
-2. ❄️ Marche sur neige (Fécule de maïs) — 0.87
-3. 💎 Glace qui se brise (Cellophane) — 0.84
+1.  Glace qui craque (Verre en cristal) — 0.89
+2.  Marche sur neige (Fécule de maïs) — 0.87
+3.  Glace qui se brise (Cellophane) — 0.84
 
 ### Exemple 2 : Scène de Combat
 **Entrée** : "Un chevalier en armure marche dans un couloir de pierre. Son épée frotte contre le mur et ses pas résonnent."
 
 **Résultats** :
-1. ⚔️ Épée / Combat (Couteaux de cuisine) — 0.91
-2. 🛡️ Armure qui bouge (Casseroles + couverts) — 0.85
-3. 🏰 Pas dans un couloir (Chaussures + carrelage) — 0.82
+1.  Épée / Combat (Couteaux de cuisine) — 0.91
+2.  Armure qui bouge (Casseroles + couverts) — 0.85
+3.  Pas dans un couloir (Chaussures + carrelage) — 0.82
 
 ### Exemple 3 : Ambiance Cheminée
 **Entrée** : "Un feu de cheminée crépite doucement. À l'extérieur, la neige tombe et le vent souffle légèrement contre les vitres."
 
 **Résultats** :
-1. 🔥 Feu qui crépite (Cellophane + chips) — 0.90
-2. 🍃 Vent léger (Tube en carton) — 0.78
-3. ❄️ Marche sur neige (Fécule de maïs) — 0.72
+1.  Feu qui crépite (Cellophane + chips) — 0.90
+2.  Vent léger (Tube en carton) — 0.78
+3.  Marche sur neige (Fécule de maïs) — 0.72
 
 ---
 
-## 🛠️ Technologie & Innovations
+##  Technologie & Innovations
 
 ### NLP (Natural Language Processing)
 - **Tokenization** : découpage du texte en mots significatifs
@@ -391,7 +391,7 @@ npm run preview
 
 ---
 
-## 📈 Performance & Optimisations
+##  Performance & Optimisations
 
 ### Complexité Algorithmique
 - **Tokenization** : O(n) où n = longueur du texte
@@ -408,7 +408,7 @@ npm run preview
 
 ---
 
-## 🔮 Généralisation & Extensibilité
+##  Généralisation & Extensibilité
 
 ### Comment ça Généralise
 1. **Nouveaux concepts** : ajoutez des entrées SYNONYMS et categoryDetectors
@@ -427,7 +427,7 @@ npm run preview
 
 ---
 
-## 👨‍💻 Développement
+##  Développement
 
 ### Architecture du Moteur
 
@@ -472,7 +472,7 @@ export function getRecommendations(analysisResult) {
 
 ---
 
-## 📝 Fichiers Importants
+##  Fichiers Importants
 
 | Fichier | Rôle | Lignes |
 |---------|------|--------|
@@ -485,7 +485,7 @@ export function getRecommendations(analysisResult) {
 
 ---
 
-## 🎨 Design & UX
+##  Design & UX
 
 ### Palette de Couleurs
 - **Primaire** : Cyan → Violet (dégradé)
@@ -499,14 +499,14 @@ export function getRecommendations(analysisResult) {
 - **Code** : JetBrains Mono (400-600 weight)
 
 ### Animations
-- ✨ Particules background (canvas)
-- 🌊 Waveform header (canvas)
-- 🎯 Hover effects sur cards
-- ⚡ Transition fluides (250ms)
+-  Particules background (canvas)
+-  Waveform header (canvas)
+-  Hover effects sur cards
+-  Transition fluides (250ms)
 
 ---
 
-## 🤝 Contribution
+##  Contribution
 
 Pour ajouter une nouvelle technique Foley :
 1. Ajoutez l'entrée dans `foleyDatabase`
@@ -516,7 +516,7 @@ Pour ajouter une nouvelle technique Foley :
 
 ---
 
-## 📜 Licence & Crédits
+##  Licence & Crédits
 
 **ECHO-LAB** — Défi IA-Night 2026
 Système de Recommandation Foley Intelligent par IA
@@ -529,7 +529,7 @@ Technologie :
 
 ---
 
-## 🐛 Troubleshooting
+##  Troubleshooting
 
 ### L'analyseur ne fonctionne pas
 - Vérifiez que le texte contient au moins 3 caractères
@@ -547,14 +547,14 @@ Technologie :
 
 ---
 
-## 📞 Support
+##  Support
 
 Pour plus d'informations ou contributions :
 - Consultez la section "À propos" dans l'app
 - Explorez la base Foley pour des inspirations
 - Testez avec les 6 scènes de démonstration
 
-**Bon bruitage ! 🎬🔊**
+**Bon bruitage ! **
 
 ---
 
